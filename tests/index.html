@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tests — Hello World</title>
+  <style>
+    /* === Variables === */
+    :root {
+      --color-pass: #2e7d32;
+      --color-fail: #c62828;
+      --color-bg: #f5f5f5;
+      --color-surface: #ffffff;
+      --font-base: sans-serif;
+      --font-mono: monospace;
+      --spacing-page: 2rem;
+      --border-radius: 6px;
+    }
+
+    /* === Base === */
+    body {
+      font-family: var(--font-base);
+      background: var(--color-bg);
+      padding: var(--spacing-page);
+    }
+
+    /* === Results === */
+    #results h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    #results ul {
+      list-style: none;
+      padding: 0;
+      background: var(--color-surface);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+    }
+
+    #results li {
+      padding: 0.6rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--color-bg);
+    }
+
+    #results li.pass { color: var(--color-pass); }
+    #results li.fail { color: var(--color-fail); font-weight: bold; }
+
+    .error { font-size: 0.8rem; opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden app mount — tests inspect this DOM -->
+  <div id="output" style="display:none"></div>
+
+  <div id="results">Running tests...</div>
+
+  <!-- App scripts must load before test scripts -->
+  <script src="../js/logger.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="tests.js"></script>
+
+</body>
+</html>
